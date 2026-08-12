@@ -76,8 +76,9 @@ pDef = do
 
 pProgram :: Parser ([(String, Expr)], Expr)
 pProgram = do
+    sep
     defs <- many (do { d <- pDef; sep; return d })
     e <- pExpr
-    many (sat isSpace)
+    sep
     return (defs, e)
 
